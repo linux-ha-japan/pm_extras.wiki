@@ -24,28 +24,32 @@
 ## 3.使用方法
 ### 3.1 設定
  * ifcheckdは個別の設定ファイルを持ちませんが、Pacemakerとロギング情報を合わせるため、起動時に/etc/sysconfig/pacemakerを読み込みます。
-  - Pacemakerのロギング設定を行う前にifcheckdを起動させないでください。
+  - クラスタのロギング設定を行う前にifcheckdを起動させないでください。
   - /etc/sysconfig/pacemakerでロギングに関する設定変更を行った場合は、ifcheckdを再起動させてください。
 
+ * RHEL7系で使用する場合は下記の通り、自動起動を「有効」にしてください。
+
+	```
+	# systemctl is-enabled ifcheckd
+	disabled
+
+	# systemctl enable ifcheckd
+	ln -s '/usr/lib/systemd/system/ifcheckd.service' '/etc/systemd/system/multi-user.target.wants/ifcheckd.service'
+
+	# systemctl is-enabled ifcheckd
+	enabled
+	```
+
 ### 3.2 起動・停止
- * ifcheckdの起動方法はOSの環境により異なります。
+ * ifcheckdの起動/停止方法はOSの環境により異なります。
   - RHEL6系
 
 	```
+	起動
 	# initctl start ifcheckd
 	ifcheckd start/running, process 10519
-	```
 
-  - RHEL7系
-
-	```
-	# systemctl start ifcheckd
-	```
-
- * ifcheckdの停止方法はOSの環境により異なります。
-  - RHEL6系
-
-	```
+    停止
 	# initctl stop ifcheckd
 	ifcheckd stop/waiting
 	```
@@ -53,8 +57,13 @@
   - RHEL7系
 
 	```
+	起動
+	# systemctl start ifcheckd
+
+	停止
 	# systemctl stop ifcheckd
 	```
+
 
 ### 3.3 動作確認
  * ifcheckdが正常に起動していることを"crm_mon -A1"で確認します。
