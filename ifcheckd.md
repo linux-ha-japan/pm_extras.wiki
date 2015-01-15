@@ -1,4 +1,4 @@
-# ifcheckd
+# ifcheckd(Release: 2.0)
 
 ## 1.はじめに
  * 本デーモンは、Corosync環境においてインターフェースの状態を監視するものです。
@@ -23,7 +23,9 @@
 
 ## 3.使用方法
 ### 3.1 設定
- * ifcheckdは個別の設定ファイルを持ちません。
+ * ifcheckdは個別の設定ファイルを持ちませんが、Pacemakerとロギング情報を合わせるため、起動時に/etc/sysconfig/pacemakerを読み込みます。
+  - Pacemakerのロギング設定を行う前にifcheckdを起動させないでください。
+  - /etc/sysconfig/pacemakerでロギングに関する設定変更を行った場合は、ifcheckdを再起動させてください。
 
 ### 3.2 起動・停止
  * ifcheckdの起動方法はOSの環境により異なります。
