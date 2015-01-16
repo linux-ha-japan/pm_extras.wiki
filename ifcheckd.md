@@ -7,13 +7,25 @@
  * 本説明では64ビット環境を前提に記述しています。32ビット環境ではインストールされるディレクトリが異なるため、環境に合わせて読み替えてください。
 
 ## 2.インストール
- * 本ツールのパッケージ pm_extras-2.0-1.el6.x86_64.rpm をダウンロードします。その後、以下のようにrpmコマンドを使ってインストールします。
+ * 本ツールはLinux-HA Japanから提供しているpacemaker-repo-1.1.12パッケージに含まれています。
+ * 下記URLからpacemaker-repo-1.1.12パッケージをダウンロードしてインストールしてください。
+  - http://sourceforge.jp/projects/linux-ha/releases/
 
 ```
-# rpm -ivh pm_extras-2.0-1.el6.x86_64.rpm 
+# rpm -ivh pacemaker-repo-1.1.12-1.1.el6.x86_64.rpm 
 準備中...                ########################################### [100%]
-   1:pm_extras              ########################################### [100%]
-#
+   1:pacemaker-repo         ########################################### [100%]
+# yum install pacemaker-all -y
+(snip)
+Installed:
+  pacemaker-all.noarch 0:1.1.12-1.1.el6
+
+Dependency Installed:
+  cluster-glue.x86_64 0:1.0.12-1.el6  cluster-glue-libs.x86_64 0:1.0.12-1.el6  corosync.x86_64 0:2.3.4-1.el6        corosynclib.x86_64 0:2.3.4-1.el6              crmsh.x86_64 0:2.1-1.el6
+  libqb.x86_64 0:0.17.1-1.el6         pacemaker.x86_64 0:1.1.12-1.el6          pacemaker-cli.x86_64 0:1.1.12-1.el6  pacemaker-cluster-libs.x86_64 0:1.1.12-1.el6  pacemaker-libs.x86_64 0:1.1.12-1.el6
+  pm_crmgen.noarch 0:2.0-1.el6        pm_diskd.x86_64 0:2.0-1.el6              pm_extras.x86_64 0:2.0-1.el6         pm_logconv-cs.noarch 0:2.0-1.el6              resource-agents.x86_64 0:3.9.5-1.589.b6443.el6
+
+Complete!
 ```
 
  - (注)pm_extras-2.0パッケージはインストールに以下のパッケージを必要とします
